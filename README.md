@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# Cesar Duque · Portfólio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Desenvolvedor full stack com experiência em plataformas educacionais, sistemas web e análise de dados. O portfólio reúne três trabalhos em destaque, minha trajetória e uma seleção de estudos.
 
-Currently, two official plugins are available:
+[Abrir o portfólio](https://cesar-duque.github.io/portfolio/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Prévia ilustrativa do projeto de simulados, com acertos por assunto](public/projetos/simulado.svg)
 
-## React Compiler
+## Destaques
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Plataforma educacional** — simulados com correção automática e estatísticas por assunto em Angular, ASP.NET Core e PostgreSQL.
+- **Printer Trace** — consultas analíticas em PostgreSQL e relatórios de frotas de impressão no Looker Studio.
+- **Progresso de tarefas** — mod em TypeScript que acompanha as tarefas de uma sessão do Claude Code e estima o tempo restante.
 
-## Expanding the Oxlint configuration
+Os exemplos visuais usam dados fictícios. No terminal do portfólio, digite `projects` para listar os projetos e `open plataforma-educacional` para abrir o primeiro.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Executar localmente
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Com Node.js 22.12 ou superior e npm, execute:
+
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`npm run build` verifica o TypeScript e gera o site em `dist/`. O GitHub Actions publica a branch `main` no GitHub Pages.

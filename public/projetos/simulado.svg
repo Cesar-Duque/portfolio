@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <title>Desempenho por assunto</title>
+  <rect width="640" height="320" fill="#211b2c"/>
+  <g font-family="system-ui, sans-serif" fill="#f4f4f5">
+    <text x="38" y="51" font-size="16" fill="#d4b6fa" font-weight="600" letter-spacing="2">SIMULADO · EXEMPLO FICTÍCIO</text>
+    <text x="36" y="126" font-size="58" font-weight="650">16/20</text>
+    <text x="229" y="122" font-size="21">questões corretas</text>
+    <text x="39" y="175" font-size="19">Linguagens</text><text x="602" y="175" text-anchor="end" font-size="19">9/10</text>
+    <rect x="39" y="187" width="563" height="9" rx="4" fill="#383242"/><rect x="39" y="187" width="506.7" height="9" rx="4" fill="#ceabf9"/>
+    <text x="39" y="239" font-size="19">Matemática</text><text x="602" y="239" text-anchor="end" font-size="19">7/10</text>
+    <rect x="39" y="251" width="563" height="9" rx="4" fill="#383242"/><rect x="39" y="251" width="394.1" height="9" rx="4" fill="#ceabf9"/>
+  </g>
+</svg>

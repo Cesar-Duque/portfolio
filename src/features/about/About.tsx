@@ -27,7 +27,7 @@ const cards = [
   },
   {
     icon: Lightning,
-    title: "Perfomance que se Sente",
+    title: "Desempenho",
     text: "Boas práticas desde a modelagem do banco até o último CSS. Estruturas limpas e consultas performáticas.",
     accent: "from-terminal-yellow/25 to-transparent",
   },

@@ -1,9 +1,9 @@
 export const profile = {
   name: "Cesar Duque",
   shortName: "Cesar",
-  title: "Full Stack Developer Dados & IA",
+  title: "Desenvolvedor full stack",
   tagline:
-    "Construo plataformas sólidas com Laravel e React, e automatizo o mundo com IA, LLMs e RAG.",
+    "Trabalho com Laravel, React e TypeScript. Já desenvolvi simulados com correção automática e painéis para acompanhar frotas de impressão. Hoje também exploro busca semântica e automações com IA.",
   location: "Brasil",
   email: "cduquebr@gmail.com",
   availability: "Aberto a novas oportunidades",

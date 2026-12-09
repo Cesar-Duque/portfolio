@@ -6,15 +6,14 @@ export const projects: Project[] = [
     slug: "plataforma-educacional",
     title: "Plataforma Educacional",
     summary:
-      "Plataforma completa de estudos: simulados, flashcards com repetição espaçada, gamificação e planejador inteligente.",
+      "Implementei simulados com correção automática. Ao terminar, o aluno vê os acertos por assunto e pode planejar o que revisar.",
     description:
-      "Desenvolvimento de ponta a ponta de uma plataforma educacional com front-end Angular, back-end em C# ASP.NET Core e banco de dados PostgreSQL. Módulos de simulados com correção automática, sistema de gamificação com rankings e conquistas, flashcards com algoritmo SM-2 e planejador de estudos inteligente por usuário.",
+      "Na Vilainfo, desenvolvi módulos da plataforma de estudos em Angular, ASP.NET Core e PostgreSQL. No simulado, conectei a interface de resolução à API de correção e às estatísticas por assunto. Também trabalhei nos flashcards com repetição espaçada, no ranking e no planejador de estudos.",
     year: 2024,
     role: "Full Stack Developer",
     tags: ["Angular", "TypeScript", "C#", "ASP.NET Core", "PostgreSQL", "REST APIs"],
     status: "live",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=minimal%20educational%20learning%20platform%20dashboard%20dark%20editorial%20ui%20flashcards%20gamification%20charts&image_size=landscape_16_9",
+    preview: { file: "simulado.svg", alt: "Exemplo fictício de resultado de um simulado, com 16 acertos em 20 questões e desempenho por assunto." },
     accentColor: "#C084FC",
     links: [],
     highlights: [
@@ -22,6 +21,42 @@ export const projects: Project[] = [
       "Sistema de gamificação (rankings, conquistas) impactando engajamento",
       "Flashcards com algoritmo de repetição espaçada SM-2 adaptado",
       "Planejador de estudos inteligente com sugestões personalizadas",
+    ],
+  },
+  {
+    id: "p9",
+    slug: "relatorios-de-impressao",
+    title: "Relatórios de frotas de impressão",
+    summary: "Na Printer Trace, transformo os dados de uso das impressoras em relatórios de consumo e volume por cliente.",
+    description: "Trabalho nos módulos de gestão de frotas em Laravel e Vue e nas consultas analíticas em PostgreSQL. Os relatórios no Looker Studio permitem acompanhar o volume impresso e o consumo por cliente.",
+    year: 2025,
+    role: "Desenvolvimento full stack e análise de dados",
+    tags: ["PostgreSQL", "Looker Studio", "Laravel", "Vue.js"],
+    status: "live",
+    preview: { file: "frota.svg", alt: "Fluxo ilustrativo dos dados de impressão, da leitura dos dispositivos às consultas e aos relatórios por cliente." },
+    links: [],
+    highlights: [
+      "Consultas de volume e consumo por cliente em PostgreSQL",
+      "Painéis e relatórios personalizados no Looker Studio",
+      "Manutenção de módulos web de gestão de frotas em Laravel e Vue",
+    ],
+  },
+  {
+    id: "p10",
+    slug: "progresso-de-tarefas",
+    title: "Progresso de tarefas no Claude Code",
+    summary: "Criei uma faixa que mostra qual tarefa está em execução, quantas já terminaram e quanto tempo a lista ainda pode levar.",
+    description: "O mod acompanha a lista de tarefas da sessão e exibe o progresso acima do campo de entrada. A estimativa só aparece após a primeira conclusão. Ela usa a duração média das tarefas concluídas e a quantidade que falta.",
+    year: 2026,
+    role: "Desenvolvimento de ferramentas",
+    tags: ["TypeScript", "Claude Code"],
+    status: "live",
+    preview: { file: "tarefas.svg", alt: "Exemplo fictício da faixa de progresso com três de cinco tarefas concluídas." },
+    links: [],
+    highlights: [
+      "Atualização da faixa conforme a lista de tarefas muda",
+      "Estimativa de tempo baseada nas tarefas já concluídas",
+      "Andamento disponível também na linha de status da sessão",
     ],
   },
   {
@@ -36,12 +71,10 @@ export const projects: Project[] = [
     role: "Design & Development",
     tags: ["React", "Three.js", "Framer Motion", "Vite", "Tailwind", "TypeScript"],
     status: "live",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=dark%20editorial%20portfolio%20landing%20page%20terminal%20hero%20purple%20accent%20typography&image_size=landscape_16_9",
     accentColor: "#60A5FA",
     links: [
-      { label: "Live", url: "#", type: "live" },
-      { label: "GitHub", url: "https://github.com/Cesar-Duque", type: "github" },
+      { label: "Abrir portfólio", url: "https://cesar-duque.github.io/portfolio/", type: "live" },
+      { label: "GitHub", url: "https://github.com/Cesar-Duque/portfolio", type: "github" },
     ],
     highlights: [
       "Fundo WebGL com shader de ruído + partículas interligadas estilo constelação",
@@ -62,8 +95,6 @@ export const projects: Project[] = [
     role: "Pesquisa & Desenvolvimento",
     tags: ["LLMs", "RAG", "Python", "Embeddings", "IA", "Busca Semântica"],
     status: "wip",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=abstract%20neural%20network%20purple%20blue%20dark%20background%20ai%20art%20editorial%20minimal&image_size=landscape_16_9",
     accentColor: "#C084FC",
     links: [
       { label: "Curso LLM", url: "https://github.com/Cesar-Duque/llm-course", type: "github" },
@@ -87,8 +118,6 @@ export const projects: Project[] = [
     role: "Full Stack Developer",
     tags: ["Laravel 8", "React", "Sanctum", "Bootstrap", "PHP", "MySQL"],
     status: "live",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=task%20manager%20app%20dashboard%20dark%20mode%20cards%20lists%20minimal%20editorial%20ui&image_size=landscape_4_3",
     accentColor: "#38BDF8",
     links: [
       { label: "GitHub", url: "https://github.com/Cesar-Duque/gestor-tarefas-laravel-react", type: "github" },
@@ -112,8 +141,6 @@ export const projects: Project[] = [
     role: "Backend Developer",
     tags: ["C#", "ASP.NET Core", "Dapper", "SQL Server", "REST API", "Repository Pattern"],
     status: "live",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=code%20editor%20c%20sharp%20syntax%20dark%20minimal%20editorial%20ui%20ide&image_size=landscape_4_3",
     accentColor: "#FACC15",
     links: [
       { label: "GitHub", url: "https://github.com/Cesar-Duque/UserManagement.Dapper.API", type: "github" },
@@ -137,8 +164,6 @@ export const projects: Project[] = [
     role: "Backend Developer",
     tags: ["C#", "ASP.NET Core", "Entity Framework", "SQL Server", "Migrations", "REST API"],
     status: "live",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=book%20catalog%20library%20app%20shelf%20dark%20editorial%20minimal%20photography%20style&image_size=portrait_4_3",
     accentColor: "#4ADE80",
     links: [
       { label: "GitHub", url: "https://github.com/Cesar-Duque/BookCatalog.API", type: "github" },
@@ -162,8 +187,6 @@ export const projects: Project[] = [
     role: "Full Stack Developer",
     tags: ["PHP", "MySQL", "JavaScript", "CRUD", "Relatórios"],
     status: "wip",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=warehouse%20inventory%20management%20dashboard%20dark%20minimal%20tables%20stock%20cards&image_size=landscape_16_9",
     accentColor: "#F87171",
     links: [
       { label: "GitHub", url: "https://github.com/Cesar-Duque/gestao-estoque", type: "github" },
@@ -187,8 +210,6 @@ export const projects: Project[] = [
     role: "Desenvolvimento",
     tags: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
     status: "archived",
-    cover:
-      "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=calendar%20agenda%20app%20dark%20ui%20contacts%20events%20editorial%20minimal&image_size=landscape_4_3",
     accentColor: "#C084FC",
     links: [
       { label: "GitHub", url: "https://github.com/Cesar-Duque/agenda", type: "github" },
