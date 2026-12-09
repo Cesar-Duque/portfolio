@@ -5,13 +5,12 @@ export const experience: ExperienceItem[] = [
     id: "e-1",
     company: "iMoth",
     role: "Desenvolvedor Full Stack Júnior",
-    period: "2026 — Atual",
+    period: "2026",
     startDate: "2026-01-01",
-    endDate: "2026-12-31",
     location: "Presencial",
     remote: false,
     description:
-      "Atuação na iMoth (empresa de tecnologia com 12+ anos, ES), especializada em sistemas web, apps, e-commerce e soluções com Inteligência Artificial. Desenvolvimento full stack em projetos de clientes, utilizando metodologia IA-first para integrar LLMs, automações inteligentes e ganho de produtividade em produtos sob medida.",
+      "Na iMoth, desenvolvi sistemas administrativos e plataformas web com Laravel e React. Trabalhei com integrações de APIs e gateways de pagamento em projetos de clientes.",
     stack: ["Laravel", "PHP", "React", "Inteligência Artificial", "IA-first"],
     achievements: [
       "Desenvolvimento e manutenção de sistemas administrativos e plataformas web personalizadas em Laravel + React",

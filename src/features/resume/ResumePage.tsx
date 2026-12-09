@@ -45,8 +45,7 @@ function Chip({ children }: { children: React.ReactNode }) {
 }
 
 export function ResumePage() {
-  const featuredProjectIds = ["p1", "p4", "p5", "p6", "p7"] // sem portfolio experimental.
-  const featuredProjects = projects.filter((p) => featuredProjectIds.includes(p.id))
+  const featuredProjects = projects.filter((project) => project.featured)
 
   const handlePrint = () => window.print()
   const handleBack = () => {
