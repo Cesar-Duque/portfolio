@@ -16,7 +16,7 @@ export interface Project {
   role: string
   tags: string[]
   status: ProjectStatus
-  preview?: { file: string; alt: string }
+  featured?: boolean
   accentColor?: string
   links: ProjectLink[]
   highlights: string[]

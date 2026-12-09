@@ -59,19 +59,19 @@ export function ProjectsSection({
   }, [active, onCloseProject])
 
   return (
-    <Section id="projects" eyebrow="03 · Projetos" title="Trabalhos em destaque">
+    <Section id="projects" eyebrow="03 · Projetos" title="Projetos públicos">
       <div className="grid gap-5 md:grid-cols-3">
-        {projects.filter((project): project is Project & { preview: NonNullable<Project["preview"]> } => Boolean(project.preview)).map((project) => (
+        {projects.filter((project) => project.featured).map((project) => (
           <button
             key={project.slug}
             onClick={() => onOpenProject(project.slug)}
             className="group card-surface flex flex-col overflow-hidden text-left transition-colors hover:bg-bg-raised focus-visible:outline-accent"
           >
-            <img src={`${import.meta.env.BASE_URL}projetos/${project.preview.file}`}
-              alt={project.preview.alt} width="640" height="320" loading="lazy" className="w-full" />
+            <GithubLogo aria-hidden size={24} className="ml-5 mt-5 text-accent" />
             <div className="flex flex-1 flex-col items-start gap-3 p-5">
               <h3 className="text-xl font-semibold leading-tight">{project.title}</h3>
               <p className="text-sm leading-relaxed">{project.summary}</p>
+              <span className="flex flex-wrap gap-2">{project.tags.slice(0, 3).map(tag => <span key={tag} className="chip">{tag}</span>)}</span>
               <span className="mt-auto pt-2 text-sm text-accent">Ver projeto ↗</span>
             </div>
           </button>
@@ -81,7 +81,7 @@ export function ProjectsSection({
       <details className="mt-8 rounded-2xl border border-border px-5">
         <summary className="cursor-pointer py-4 font-medium text-text-heading">Outros projetos e estudos</summary>
         <ul className="divide-y divide-white/10 pb-2">
-          {projects.filter((project) => !project.preview).map((project) => (
+          {projects.filter((project) => !project.featured).map((project) => (
             <li key={project.slug}>
               <button onClick={() => onOpenProject(project.slug)}
                 className="flex w-full items-center justify-between gap-3 py-3 text-left hover:text-accent">
@@ -164,10 +164,6 @@ function ProjectModal({
         </div>
 
         <div className="p-5 sm:p-7 md:p-9 space-y-6 max-h-[55vh] overflow-y-auto no-scrollbar">
-          {project.preview && (
-            <img src={`${import.meta.env.BASE_URL}projetos/${project.preview.file}`} alt={project.preview.alt}
-              width="640" height="320" className="w-full max-w-xl rounded-xl" />
-          )}
           <header>
             <p className="text-[15px] sm:text-base leading-relaxed text-text/90 max-w-3xl">
               {project.description}

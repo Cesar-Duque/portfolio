@@ -11,7 +11,7 @@ export const stack: StackItemWithTech[] = [
     category: "backend",
     level: 4,
     techId: "laravel",
-    usedIn: ["gestor-tarefas-laravel-react", "llm-pipelines-rag"],
+    usedIn: ["gestor-tarefas-laravel-react"],
     since: 2026,
   },
   {
@@ -29,7 +29,7 @@ export const stack: StackItemWithTech[] = [
     category: "backend",
     level: 4,
     techId: "dotnet",
-    usedIn: ["usermanagement-dapper-api", "bookcatalog-ef-api", "plataforma-educacional"],
+    usedIn: ["usermanagement-dapper-api", "bookcatalog-ef-api"],
     since: 2024,
   },
   {
@@ -38,7 +38,7 @@ export const stack: StackItemWithTech[] = [
     category: "backend",
     level: 4,
     techId: "csharp",
-    usedIn: ["usermanagement-dapper-api", "bookcatalog-ef-api", "plataforma-educacional"],
+    usedIn: ["usermanagement-dapper-api", "bookcatalog-ef-api"],
     since: 2024,
   },
 
@@ -58,7 +58,7 @@ export const stack: StackItemWithTech[] = [
     category: "frontend",
     level: 4,
     techId: "typescript",
-    usedIn: ["portfolio-experimental", "plataforma-educacional"],
+    usedIn: ["portfolio-experimental", "usermanagement-dapper-api"],
     since: 2024,
   },
   {
@@ -67,7 +67,7 @@ export const stack: StackItemWithTech[] = [
     category: "frontend",
     level: 4,
     techId: "angular",
-    usedIn: ["plataforma-educacional"],
+    usedIn: ["usermanagement-dapper-api"],
     since: 2024,
   },
   {
@@ -105,7 +105,7 @@ export const stack: StackItemWithTech[] = [
     category: "data",
     level: 4,
     techId: "postgresql",
-    usedIn: ["plataforma-educacional", "gestor-tarefas-laravel-react"],
+    usedIn: [],
     since: 2024,
   },
   {
@@ -132,7 +132,7 @@ export const stack: StackItemWithTech[] = [
     category: "data",
     level: 3,
     techId: "llm",
-    usedIn: ["llm-pipelines-rag"],
+    usedIn: [],
     since: 2026,
   },
   {
@@ -141,7 +141,7 @@ export const stack: StackItemWithTech[] = [
     category: "data",
     level: 3,
     techId: "rag",
-    usedIn: ["llm-pipelines-rag"],
+    usedIn: [],
     since: 2026,
   },
   {
@@ -150,7 +150,7 @@ export const stack: StackItemWithTech[] = [
     category: "data",
     level: 3,
     techId: "python",
-    usedIn: ["llm-pipelines-rag"],
+    usedIn: [],
     since: 2026,
   },
   {
