@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <title>Da frota ao relatório</title>
+  <rect width="640" height="320" fill="#14242d"/>
+  <g font-family="system-ui, sans-serif" fill="#f4f4f5">
+    <text x="38" y="51" font-size="16" fill="#9ddcf8" font-weight="600" letter-spacing="2">PRINTER TRACE · FLUXO ILUSTRATIVO</text>
+    <path d="M62 99V251" stroke="#52768c" stroke-width="2"/>
+    <circle cx="62" cy="99" r="20" fill="#203849"/><text x="62" y="105" text-anchor="middle" font-size="15" fill="#9ddcf8">01</text>
+    <text x="101" y="99" font-size="23" font-weight="600">Dispositivos</text><text x="101" y="124" font-size="18" fill="#c0d0da">Leituras de volume e consumo</text>
+    <circle cx="62" cy="174" r="20" fill="#203849"/><text x="62" y="180" text-anchor="middle" font-size="15" fill="#9ddcf8">02</text>
+    <text x="101" y="174" font-size="23" font-weight="600">PostgreSQL</text><text x="101" y="199" font-size="18" fill="#c0d0da">Consultas e agrupamento por cliente</text>
+    <circle cx="62" cy="249" r="20" fill="#203849"/><text x="62" y="255" text-anchor="middle" font-size="15" fill="#9ddcf8">03</text>
+    <text x="101" y="249" font-size="23" font-weight="600">Looker Studio</text><text x="101" y="274" font-size="18" fill="#c0d0da">Relatórios para acompanhar a frota</text>
+  </g>
+</svg>
