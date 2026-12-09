@@ -4,7 +4,7 @@ Desenvolvedor full stack com experiência em plataformas educacionais, sistemas 
 
 [Abrir o portfólio](https://cesar-duque.github.io/portfolio/)
 
-![Prévia ilustrativa do projeto de simulados, com acertos por assunto](public/projetos/simulado.svg)
+![Seção de projetos com a plataforma educacional, os relatórios de impressão e o mod de progresso](docs/projetos.webp)
 
 ## Destaques
 
