@@ -1,10 +1,46 @@
 import type { Project } from "@/types"
 
+const featured: Project[] = [
+  {
+    id:"pulse", slug:"gitpulse", title:"GitPulse",
+    summary:"Compare dois perfis do GitHub e veja como os repositórios e as linguagens mudaram ao longo do tempo.",
+    description:"Para compartilhar a análise sem precisar de uma captura de tela, o painel gera uma imagem em PNG diretamente no navegador.",
+    tags:["React","TypeScript","Recharts"], highlights:["Filtros por linguagem e ano","Exportação em PNG"],
+  },
+  {
+    id:"radar", slug:"uptime-radar", title:"Uptime Radar",
+    summary:"Acompanhe a disponibilidade de sites e identifique picos de latência. A demonstração usa dados simulados.",
+    description:"Um serviço em segundo plano testa os endereços HTTPS e grava as medições no PostgreSQL. O painel reúne o histórico de resposta e a duração de cada incidente.",
+    tags:["ASP.NET Core","PostgreSQL","Docker"], highlights:["Monitoramento HTTPS","Histórico de incidentes"],
+  },
+  {
+    id:"mock", slug:"mockforge", title:"MockForge",
+    summary:"Gere dados fictícios em português brasileiro e repita o mesmo cenário para investigar uma falha.",
+    description:"Uma semente fixa permite gerar os mesmos registros a cada execução. Os dados podem ser criados no navegador ou pela API em .NET.",
+    tags:[".NET","OpenAPI","JavaScript"], highlights:["Dados em português","Geração reproduzível"],
+  },
+].map((item):Project=>({
+  ...item, featured:true, role:"Desenvolvedor full stack", year:2026, status:"live",
+  links:[
+    {label:"Abrir demo",type:"demo",url:`https://cesar-duque.github.io/${item.slug}/`},
+    {label:"Código",type:"github",url:`https://github.com/Cesar-Duque/${item.slug}`},
+  ]
+}))
+
 export const projects: Project[] = [
+  {
+    id:"axiom", slug:"axiom", title:"AXIOM", featured:true,
+    summary:"Delegue tarefas de programação a agentes de IA, confira os testes e revise as alterações antes de aprovar o commit.",
+    description:"No AXIOM, você escolhe o repositório e o modelo de linguagem, descreve a tarefa em português e confere quais arquivos serão enviados. O código é verificado em um ambiente isolado na sua máquina. Depois da revisão, as alterações aprovadas viram um commit em uma nova branch.",
+    tags:["Agentes de IA","LLMs","GitHub"], highlights:["Revisão de código","Verificação local"],
+    role:"Desenvolvedor full stack",year:2026,status:"live",
+    links:[{label:"Visitar AXIOM",type:"live",url:"https://axiom.lscs.com.br/"}],
+  },
+  ...featured,
   {
     id: "p4",
     slug: "gestor-tarefas-laravel-react",
-    featured: true,
+    featured: false,
     title: "Gestor de tarefas",
     summary: "Organize tarefas por categoria e divida cada entrega em subtarefas. A interface em React consome uma API Laravel com autenticação via Sanctum.",
     description:
@@ -27,7 +63,7 @@ export const projects: Project[] = [
   {
     id: "p5",
     slug: "usermanagement-dapper-api",
-    featured: true,
+    featured: false,
     title: "Cadastro de usuários",
     summary: "Uma interface Angular para cadastrar, consultar e editar usuários. A API em C# usa Dapper para acessar o SQL Server.",
     description:
@@ -51,7 +87,7 @@ export const projects: Project[] = [
   {
     id: "p6",
     slug: "bookcatalog-ef-api",
-    featured: true,
+    featured: false,
     title: "Catálogo de livros",
     summary: "API em ASP.NET Core para cadastrar autores e livros e consultar os títulos de um autor com Entity Framework Core.",
     description:
@@ -74,26 +110,15 @@ export const projects: Project[] = [
   {
     id: "p2",
     slug: "portfolio-experimental",
-    title: "Portfolio Experimental",
-    summary:
-      "Este portfolio: fundo WebGL com noise shader + partículas, terminal interativo e animações scroll-linked.",
-    description:
-      "Página pessoal construída do zero com Vite + React + TS, Three.js para shader de ruído (Simplex) + partículas estilo constelação, terminal emulado com comandos de navegação e animações em Framer Motion com respeito a prefers-reduced-motion. 100% client-side para deploy no GitHub Pages.",
+    title: "Portfólio",
+    summary: "Esta página, com relevo animado em Canvas e navegação por terminal.",
+    description: "Desenhei a malha com curvas em Canvas. A animação pausa quando a capa sai de cena e respeita a preferência de movimento reduzido.",
     year: 2026,
-    role: "Design & Development",
-    tags: ["React", "Three.js", "Framer Motion", "Vite", "Tailwind", "TypeScript"],
+    role: "Design e desenvolvimento",
+    tags: ["React", "Canvas", "TypeScript", "Vite"],
     status: "live",
-    accentColor: "#60A5FA",
-    links: [
-      { label: "Abrir portfólio", url: "https://cesar-duque.github.io/portfolio/", type: "live" },
-      { label: "GitHub", url: "https://github.com/Cesar-Duque/portfolio", type: "github" },
-    ],
-    highlights: [
-      "Fundo WebGL com shader de ruído + partículas interligadas estilo constelação",
-      "Terminal emulado com comandos (whoami, stack, open, projects, goto, etc)",
-      "Scroll-linked animations com respeito a prefers-reduced-motion",
-      "Deploy contínuo no GitHub Pages via Actions",
-    ],
+    links: [{label:"GitHub", type:"github", url:"https://github.com/Cesar-Duque/portfolio"}],
+    highlights: ["Terminal interativo", "Currículo para impressão"],
   },
   {
     id: "p7",

@@ -8,9 +8,9 @@ export const profile = {
   email: "cduquebr@gmail.com",
   availability: "Aberto a novas oportunidades",
   bio: [
-    "Desenvolvedor Full Stack com experiência prática na construção de plataformas web, integração de APIs REST e bancos de dados relacionais e não relacionais. Minha casa tem nome: Laravel no backend, React/Angular no frontend e um pé muito firme em arquitetura limpa e boas práticas.",
+    "Desenvolvo aplicações web com React, TypeScript, Laravel e .NET. Trabalho com uma abordagem AI-First, usando agentes de IA na prototipação e na revisão de código. Estudo aplicações de modelos de linguagem (LLMs) com busca semântica e RAG.",
     "Atuei no desenvolvimento de uma plataforma educacional, construindo do zero funcionalidades como simulados, gamificação, flashcards e planejamento de estudos — unindo front-end, back-end e banco de dados em ambiente ágil e remoto. Antes disso, passei dois anos na Universidade Vila Velha com infraestrutura de TI: suporte técnico, manutenção de sistemas e monitoramento com Zabbix.",
-    "Atualmente aprofundo conhecimentos em Dados e Inteligência Artificial, com interesse especial em aplicações que usam LLMs, RAG e automação inteligente. Sou Bacharel em Sistemas de Informação pela UVV e pós-graduado em Inteligência Analítica e Análise de Dados — quero unir engenharia de software sólida com soluções orientadas a dados.",
+    "Sou bacharel em Sistemas de Informação pela UVV e pós-graduado em Inteligência Analítica e Análise de Dados.",
   ],
   socials: [
     { label: "GitHub", url: "https://github.com/Cesar-Duque", icon: "GithubLogo" },
@@ -20,18 +20,20 @@ export const profile = {
   facts: [
     { label: "Anos de experiência", value: "3+" },
     { label: "Bacharel em SI", value: "UVV" },
-    { label: "Pós · IA & Dados", value: "LLMs · RAG" },
+    { label: "Especialização", value: "Inteligência Analítica e Análise de Dados" },
   ],
   education: [
     {
       school: "Descomplica Digital College",
-      course: "Pós-graduação · Inteligência Analítica e Análise de Dados",
-      period: "2024 — 2026",
+      degree: "Pós-graduação lato sensu · Especialização",
+      course: "Inteligência Analítica e Análise de Dados",
+      period: "2025 — 2026",
     },
     {
       school: "Universidade Vila Velha (UVV)",
-      course: "Bacharelado · Sistemas de Informação",
-      period: "2019 — 2023",
+      degree: "Bacharelado",
+      course: "Sistemas de Informação",
+      period: "2021 — 2025",
     },
   ],
 }

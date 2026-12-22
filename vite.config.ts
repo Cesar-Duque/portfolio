@@ -7,7 +7,7 @@ export default defineConfig({
   base: "./",
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   build: {
@@ -27,3 +27,4 @@ export default defineConfig({
     },
   },
 })
+

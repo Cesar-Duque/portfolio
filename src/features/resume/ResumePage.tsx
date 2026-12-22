@@ -49,8 +49,7 @@ export function ResumePage() {
 
   const handlePrint = () => window.print()
   const handleBack = () => {
-    if (window.history.length > 1) window.history.back()
-    else window.location.href = "./"
+    window.location.hash = "hero"
   }
 
   return (
@@ -63,10 +62,10 @@ export function ResumePage() {
             className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
           >
             <ArrowLeft size={14} />
-            Voltar para o portfolio
+            Voltar ao portfólio
           </button>
           <div className="hidden sm:block text-xs font-mono text-neutral-500">
-            {profile.name} · CV · ultima atualizacao {new Date().toLocaleDateString("pt-BR")}
+            {profile.name} · Currículo
           </div>
           <button
             onClick={handlePrint}
@@ -82,7 +81,7 @@ export function ResumePage() {
       <div className="mx-auto w-full max-w-5xl px-4 py-6 print:p-0 print:max-w-none">
         <article
           id="resume-page"
-          className="relative mx-auto w-full max-w-[210mm] bg-white px-12 py-12 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.12)] ring-1 ring-neutral-200/80 print:shadow-none print:ring-0 print:p-10"
+          className="relative mx-auto w-full max-w-[210mm] bg-white px-5 sm:px-12 py-12 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.12)] ring-1 ring-neutral-200/80 print:shadow-none print:ring-0 print:p-10"
           style={{ minHeight: "297mm" }}
         >
           {/* Faixa superior */}
@@ -146,12 +145,13 @@ export function ResumePage() {
           </Section>
 
           {/* Formacao */}
-          <Section eyebrow="02 · Formação" title="Educação">
+          <Section eyebrow="02" title="Formação acadêmica">
             <ul className="space-y-4">
               {profile.education.map((e) => (
-                <li key={e.school + e.course} className="flex items-start justify-between gap-4">
+                <li key={e.school + e.course} className="flex flex-col sm:flex-row print:flex-row items-start justify-between gap-1 sm:gap-4 break-inside-avoid">
                   <div>
                     <h3 className="font-display text-[15px] font-semibold tracking-tight text-neutral-900">
+                      <span className="block text-[12px] text-emerald-800 font-semibold tracking-normal">{e.degree}</span>
                       {e.course}
                     </h3>
                     <p className="mt-0.5 text-[13px] text-neutral-600">{e.school}</p>
@@ -261,7 +261,7 @@ export function ResumePage() {
               {featuredProjects.map((p) => (
                 <li
                   key={p.id}
-                  className="rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:bg-neutral-50"
+                  className="break-inside-avoid rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:bg-neutral-50"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h4 className="font-display text-[14.5px] font-semibold tracking-tight text-neutral-900">
@@ -271,7 +271,7 @@ export function ResumePage() {
                       {p.year}
                     </span>
                   </div>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-neutral-600 line-clamp-2">
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-neutral-600">
                     {p.summary}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -327,3 +327,4 @@ export function ResumePage() {
 }
 
 export default ResumePage
+

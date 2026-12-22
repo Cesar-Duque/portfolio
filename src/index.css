@@ -9,7 +9,7 @@
   body {
     background-color: #0B0B0B;
     color: #A1A1AA;
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Inter Variable", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
@@ -37,7 +37,7 @@
     background: rgba(255,255,255,0.18);
   }
   h1, h2, h3, h4 {
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-family: "Space Grotesk Variable", system-ui, sans-serif;
     color: #FAFAFA;
     letter-spacing: -0.03em;
   }
@@ -136,15 +136,15 @@
     padding: 0 !important;
   }
   body {
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Inter Variable", system-ui, sans-serif;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
   .print\:hidden,
   .sticky,
-  header,
+  header:not(#resume-page header),
   nav,
-  footer {
+  footer:not(#resume-page footer) {
     display: none !important;
   }
   /* Remove barra do portfolio / background se por acaso renderizar */

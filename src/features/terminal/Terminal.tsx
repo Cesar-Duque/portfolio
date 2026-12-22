@@ -15,6 +15,7 @@ export interface TerminalProps {
   style?: React.CSSProperties
   onClose?: () => void
   onMinimize?: () => void
+  maximized?: boolean
   onMaximize?: () => void
 }
 
@@ -69,6 +70,7 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
       onClose,
       onMinimize,
       onMaximize,
+      maximized,
     },
     ref,
   ) {
@@ -90,6 +92,7 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
 
     const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter") {
+        e.preventDefault()
         const val = e.currentTarget.value
         execute(val)
         e.currentTarget.value = ""
@@ -153,38 +156,38 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
         {showTitleBar && (
           <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center h-3 w-3 rounded-full bg-terminal-red/90">
+              <span className="inline-flex items-center justify-center h-5 w-5 sm:h-4 sm:w-4 rounded-full bg-terminal-red/90">
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
                     onClose?.()
                   }}
-                  className="h-full w-full rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center"
+                  className="h-full w-full rounded-full relative after:absolute after:-inset-1 focus-visible:outline-white flex items-center justify-center"
                   aria-label="Fechar"
                 >
-                  <X size={8} weight="bold" className="text-black/70" />
+                  <X size={10} weight="bold" className="text-black/70" />
                 </button>
               </span>
-              <span className="inline-flex items-center justify-center h-3 w-3 rounded-full bg-terminal-yellow/90">
+              <span className="inline-flex items-center justify-center h-5 w-5 sm:h-4 sm:w-4 rounded-full bg-terminal-yellow/90">
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
                     onMinimize?.()
                   }}
-                  className="h-full w-full rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center"
+                  className="h-full w-full rounded-full relative after:absolute after:-inset-1 focus-visible:outline-white flex items-center justify-center"
                   aria-label="Minimizar"
                 >
-                  <Minus size={8} weight="bold" className="text-black/70" />
+                  <Minus size={10} weight="bold" className="text-black/70" />
                 </button>
               </span>
-              <span className="inline-flex items-center justify-center h-3 w-3 rounded-full bg-terminal-green/90">
+              <span className="inline-flex items-center justify-center h-5 w-5 sm:h-4 sm:w-4 rounded-full bg-terminal-green/90">
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
                     onMaximize?.()
                   }}
-                  className="h-full w-full rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center"
-                  aria-label="Maximizar"
+                  className="h-full w-full rounded-full relative after:absolute after:-inset-1 focus-visible:outline-white flex items-center justify-center"
+                  aria-label={maximized ? "Restaurar" : "Maximizar"}
                 >
                   <Square size={7} weight="bold" className="text-black/70" />
                 </button>
@@ -192,7 +195,7 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
             </div>
             <div className="flex items-center gap-2 text-[11px] font-mono text-text-muted">
               <Circle size={6} className="text-terminal-green animate-blink" weight="fill" />
-              <span>portfolio@cesar — zsh — 80×24</span>
+              <span>portfolio@cesar<span className="hidden sm:inline"> — zsh</span></span>
             </div>
             <div className="w-[60px]" aria-hidden />
           </div>
@@ -221,7 +224,7 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
               </span>
               <div className="relative flex-1 min-w-0">
                 <input
-                  ref={inputRef}
+                  ref={inputRef} autoFocus={size === "full"}
                   onKeyDown={onKey}
                   spellCheck={false}
                   autoCapitalize="off"
@@ -244,3 +247,5 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
     )
   },
 )
+
+
