@@ -88,7 +88,7 @@ export default function App(){
           <div className="status"><i/>{profile.availability}</div>
           <h1>Cesar Duque<em>.</em></h1>
           <h2>{profile.title} <span>AI-First</span></h2>
-          <p>Crio aplicações web com React, Laravel e .NET. Meu foco hoje é usar <strong>LLMs</strong> e busca semântica para responder a perguntas sobre documentos.</p>
+          <p>Desenvolvo aplicações web com React, Laravel e .NET. Também crio ferramentas para consultar documentos com <strong>LLMs</strong>, <strong>RAG</strong> e busca semântica.</p>
           <div className="links"><a href="#projects" className="primary">Ver projetos <ArrowDown/></a>
           <a href="#curriculo"><FileText/>Currículo</a></div>
           <Socials/>
@@ -117,8 +117,8 @@ export default function App(){
             <h2>Sobre mim<em>.</em></h2>
             <p>Comecei na infraestrutura de TI da Universidade Vila Velha. Depois, passei a desenvolver sistemas web, de simulados com correção automática a painéis para acompanhar frotas de impressão.</p>
             <h3>Como trabalho com IA</h3>
-            <p>Na minha fábrica de sites, sigo uma abordagem <strong>AI-First</strong>. Uso agentes de IA para explorar versões de uma página, reviso o código e comparo o resultado com conteúdo real no computador e no celular.</p>
-            <p>Também estudo como conectar modelos de linguagem (<strong>LLMs</strong>) a documentos. Com a busca semântica, recupero os trechos relevantes para uma pergunta e uso esse contexto para orientar a resposta do modelo. Essa técnica é conhecida como <strong>RAG</strong>.</p>
+            <p>Na minha fábrica de sites, uso agentes de IA para testar ideias com o conteúdo real de cada projeto. Gosto de colocar duas versões lado a lado e abrir as duas no celular antes de decidir o que fica.</p>
+            <p>No <a href="https://axiom.lscs.com.br/" target="_blank" rel="noreferrer" style={{display:"inline",fontSize:"inherit",color:"var(--mint)"}}>AXIOM</a>, delego tarefas de código e reviso as mudanças antes de aprovar o commit. Já nos projetos com <strong>LLMs</strong> e <strong>RAG</strong>, ajusto a busca e confiro quais trechos dos documentos chegaram ao modelo.</p>
           </div>
         </div>
         <div className="background-info">
