@@ -24,7 +24,7 @@ export const profile = {
   ],
   education: [
     {
-      school: "Descomplica Digital College",
+      school: "Universidade Vila Velha (UVV)",
       degree: "Pós-graduação lato sensu · Especialização",
       course: "Inteligência Analítica e Análise de Dados",
       period: "2025 — 2026",
