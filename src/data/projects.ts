@@ -2,6 +2,18 @@ import type { Project } from "@/types"
 
 const featured: Project[] = [
   {
+    id:"mawari", slug:"mawari", title:"Mawari",
+    summary:"Site de um restaurante japonês fictício. A rolagem gira uma mesa com seis pratos, e cada um muda a cor da página.",
+    description:"Em cada prato, um hashi desce, pega uma peça e sobe com ela. A reserva sai pronta em uma mensagem de WhatsApp. A página é um único arquivo HTML, sem framework. As fotos foram geradas por IA.",
+    tags:["JavaScript","Animação com scroll","Imagens com IA"], highlights:["Mesa giratória","Reserva pelo WhatsApp"],
+  },
+  {
+    id:"fio", slug:"fio", title:"Fio",
+    summary:"Site de uma cafeteria fictícia. Um fio de café desce com a rolagem, dá a volta nas xícaras e enche cada bebida.",
+    description:"O café é desenhado em Canvas: balança quando você encosta nele e volta para trás quando você rola para cima. As louças são imagens geradas por IA. A página não usa framework e respeita a preferência de movimento reduzido.",
+    tags:["JavaScript","Canvas","Imagens com IA"], highlights:["Café em Canvas","Fio que reage ao toque"],
+  },
+  {
     id:"pulse", slug:"gitpulse", title:"GitPulse",
     summary:"Compare dois perfis do GitHub e veja como os repositórios e as linguagens mudaram ao longo do tempo.",
     description:"Para compartilhar a análise sem precisar de uma captura de tela, o painel gera uma imagem em PNG diretamente no navegador.",

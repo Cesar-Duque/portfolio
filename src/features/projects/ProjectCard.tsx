@@ -18,9 +18,10 @@ export function ProjectCard({ item, order, image, open, children }: { item: Proj
   const card = useRef<HTMLElement>(null)
   const still = useReducedMotion()
   const spotlight = item.id === "axiom"
+  const half = item.id === "mawari" || item.id === "fio"
   const { scrollYProgress } = useScroll({ target: card, offset: ["start end", "center 55%"] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.78, 1])
-  return <motion.article ref={card} className={spotlight ? "spotlight" : undefined}
+  return <motion.article ref={card} className={spotlight ? "spotlight" : half ? "half" : undefined}
     initial={still || spotlight ? false : { opacity: 0, y: 56 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, amount: 0.05 }}

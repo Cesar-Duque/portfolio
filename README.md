@@ -7,6 +7,8 @@ Site pessoal feito com React, TypeScript e Vite. A capa usa Canvas e respeita a 
 ## Projetos em destaque
 
 - [AXIOM](https://axiom.lscs.com.br/) permite delegar tarefas a agentes de IA e revisar as mudanças antes do commit.
+- [Mawari](https://cesar-duque.github.io/mawari/) é o site de um restaurante japonês fictício, com uma mesa que gira na rolagem.
+- [Fio](https://cesar-duque.github.io/fio/) é o site de uma cafeteria fictícia, com um fio de café que desce pela página.
 - [GitPulse](https://cesar-duque.github.io/gitpulse/) compara perfis públicos do GitHub.
 - [Uptime Radar](https://cesar-duque.github.io/uptime-radar/) mostra latência e incidentes com dados simulados.
 - [MockForge](https://cesar-duque.github.io/mockforge/) gera dados de teste em português.
