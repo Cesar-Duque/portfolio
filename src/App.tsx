@@ -106,18 +106,20 @@ export default function App(){
           {more && projects.filter(p=>!p.featured).map(p=><button className="row study" key={p.id} onClick={()=>setProject(p)}>{p.title}<ArrowUpRight/></button>)}
         </div>
       </section>
-      <section className="block" id="about"><div className="wrap">
+      <section className="block" id="about">
         <div className="portrait-track"><div className="portrait-layout">
-          <Portrait src={photo("cesar-duque","webp")} alt="Cesar Duque em um banco de jardim à noite"/>
           <div className="story">
             <h2>Sobre mim<em>.</em></h2>
             <p>Comecei na infraestrutura de TI da Universidade Vila Velha. Depois, passei a desenvolver sistemas web, de simulados com correção automática a painéis para acompanhar frotas de impressão.</p>
+          </div>
+          <Portrait src={photo("cesar-duque","webp")} alt="Cesar Duque em um banco de jardim à noite"/>
+          <div className="story">
             <h3>Como trabalho com IA</h3>
             <p>Na minha fábrica de sites, uso agentes de IA para testar ideias com o conteúdo real de cada projeto. Gosto de colocar duas versões lado a lado e abrir as duas no celular antes de decidir o que fica.</p>
             <p>No <a href="https://axiom.lscs.com.br/" target="_blank" rel="noreferrer" style={{display:"inline",fontSize:"inherit",color:"var(--mint)"}}>AXIOM</a>, delego tarefas de código e reviso as mudanças antes de aprovar o commit. Já nos projetos com <strong>LLMs</strong> e <strong>RAG</strong>, ajusto a busca e confiro quais trechos dos documentos chegaram ao modelo.</p>
           </div>
         </div></div>
-        <div className="background-info">
+        <div className="wrap"><div className="background-info">
           <div id="stack"><h3>Tecnologias</h3>
             <dl>{[["IA e dados","LLMs, RAG, Python e Looker Studio"],["Front-end","React, TypeScript e Angular"],["Back-end","PHP, Laravel, C# e ASP.NET Core"],["Bancos de dados","PostgreSQL e MySQL"]].map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
           </div>
