@@ -4,20 +4,20 @@ const featured: Project[] = [
   {
     id:"mawari", slug:"mawari", title:"Mawari",
     summary:"Site de um restaurante japonês fictício. A rolagem gira uma mesa com seis pratos, e cada um muda a cor da página.",
-    description:"Em cada prato, um hashi desce, pega uma peça e sobe com ela. A reserva sai pronta em uma mensagem de WhatsApp. A página é um único arquivo HTML, sem framework. As fotos foram geradas por IA.",
-    tags:["JavaScript","Animação com scroll","Imagens com IA"], highlights:["Mesa giratória","Reserva pelo WhatsApp"],
+    description:"Em cada prato, um hashi desce, pega uma peça e sobe com ela. A reserva sai pronta em uma mensagem de WhatsApp. A página é um único arquivo HTML, sem framework.",
+    tags:["JavaScript","Animação com scroll","CSS"], highlights:["Mesa giratória","Reserva pelo WhatsApp"],
   },
   {
     id:"fio", slug:"fio", title:"Fio",
     summary:"Site de uma cafeteria fictícia. Um fio de café desce com a rolagem, dá a volta nas xícaras e enche cada bebida.",
-    description:"O café é desenhado em Canvas: balança quando você encosta nele e volta para trás quando você rola para cima. As louças são imagens geradas por IA. A página não usa framework e respeita a preferência de movimento reduzido.",
-    tags:["JavaScript","Canvas","Imagens com IA"], highlights:["Café em Canvas","Fio que reage ao toque"],
+    description:"O café é desenhado em Canvas: balança quando você encosta nele e volta para trás quando você rola para cima. A página não usa framework e respeita a preferência de movimento reduzido.",
+    tags:["JavaScript","Canvas","Animação com scroll"], highlights:["Café em Canvas","Fio que reage ao toque"],
   },
   {
     id:"estirao", slug:"estirao", title:"Estirão",
     summary:"Site conceito de uma transportadora. A rolagem dirige um caminhão de São Paulo a Florianópolis, da madrugada à noite.",
-    description:"O caminhão, a pista e as rodas são desenhados em Canvas e andam na mesma medida, para a frente e para trás. Mais abaixo, a lateral do baú some e a carga entra conforme o serviço. O pedido de cotação sai pronto em uma mensagem de WhatsApp. A página não usa framework, e as fotos foram geradas por IA.",
-    tags:["JavaScript","Canvas","Imagens com IA"], highlights:["Viagem guiada pela rolagem","Baú que enche na tela"],
+    description:"O caminhão, a pista e as rodas são desenhados em Canvas e andam na mesma medida, para a frente e para trás. Mais abaixo, a lateral do baú some e a carga entra conforme o serviço. O pedido de cotação sai pronto em uma mensagem de WhatsApp. A página não usa framework.",
+    tags:["JavaScript","Canvas","Animação com scroll"], highlights:["Viagem guiada pela rolagem","Baú que enche na tela"],
   },
   {
     id:"pulse", slug:"gitpulse", title:"GitPulse",
