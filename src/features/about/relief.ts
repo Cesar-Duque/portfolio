@@ -4,12 +4,13 @@ const smooth = (from: number, to: number, n: number) => {
   return t * t * (3 - 2 * t)
 }
 
-/** Etapas do retrato para um progresso de scroll entre 0 e 1. */
-export function stage(p: number) {
+/** Etapas do retrato para um progresso de scroll entre 0 e 1. "closeup" é o zoom inicial no rosto. */
+export function stage(p: number, closeup: number) {
   return {
-    form: smooth(0.05, 0.42, p),
-    photo: smooth(0.58, 0.84, p),
-    zoom: 1 + 1.3 * (1 - smooth(0.5, 0.96, p)),
+    form: smooth(0.08, 0.42, p),
+    photo: smooth(0.56, 0.78, p),
+    zoom: 1 + (closeup - 1) * (1 - smooth(0.5, 0.88, p)),
+    texts: [smooth(0.08, 0.22, p), smooth(0.52, 0.68, p)],
   }
 }
 
