@@ -14,6 +14,12 @@ const featured: Project[] = [
     tags:["JavaScript","Canvas","Imagens com IA"], highlights:["Café em Canvas","Fio que reage ao toque"],
   },
   {
+    id:"estirao", slug:"estirao", title:"Estirão",
+    summary:"Site conceito de uma transportadora. A rolagem dirige um caminhão de São Paulo a Florianópolis, da madrugada à noite.",
+    description:"O caminhão, a pista e as rodas são desenhados em Canvas e andam na mesma medida, para a frente e para trás. Mais abaixo, a lateral do baú some e a carga entra conforme o serviço. O pedido de cotação sai pronto em uma mensagem de WhatsApp. A página não usa framework, e as fotos foram geradas por IA.",
+    tags:["JavaScript","Canvas","Imagens com IA"], highlights:["Viagem guiada pela rolagem","Baú que enche na tela"],
+  },
+  {
     id:"pulse", slug:"gitpulse", title:"GitPulse",
     summary:"Compare dois perfis do GitHub e veja como os repositórios e as linguagens mudaram ao longo do tempo.",
     description:"Para compartilhar a análise sem precisar de uma captura de tela, o painel gera uma imagem em PNG diretamente no navegador.",
