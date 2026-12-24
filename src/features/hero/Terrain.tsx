@@ -10,6 +10,22 @@ export function Terrain() {
     const ctx = surface.getContext("2d")
     if (!ctx) return
     let frame = 0, last = 0, visible = false
+    const cover = surface.closest<HTMLElement>(".cover")!
+    const touch = { u: .5, v: .5, power: 0, target: 0 }
+    const follow = (e: PointerEvent) => {
+      const area = surface.getBoundingClientRect()
+      const u = (e.clientX - area.left) / area.width
+      touch.u = u
+      touch.v = Math.min(1, Math.max(0, ((e.clientY - area.top) / area.height * 720 - 461 + 62*u) / 295))
+      clearTimeout(fade)
+      touch.target = u > -.1 ? 1 : 0
+    }
+    let fade = 0
+    // O toque termina logo, então a elevação espera um pouco antes de sumir.
+    const release = (e: PointerEvent) => {
+      clearTimeout(fade)
+      fade = setTimeout(()=>{ touch.target = 0 }, e.pointerType === "mouse" ? 0 : 700)
+    }
     const render = () => {
       const w = surface.width, h = surface.height
       const t = clock.current
@@ -33,6 +49,7 @@ export function Terrain() {
             - 182*ridge(u,.96-.15*Math.cos(v*5+t*.34),.204)*ridge(v,.53,.38)
             - 125*ridge(u,.32+.08*Math.sin(t*.57+v*4),.17)*ridge(v,.65,.31)
             + 36*Math.sin(11*u + 6*v + t*.65) + 20*Math.sin(14*u-8*v+t*.8)
+            - 95*touch.power*ridge(u,touch.u,.11)*ridge(v,touch.v,.24)
           line.lineTo(x,y)
           if(row && i%2===0){cross.moveTo(x,previous[i]);cross.lineTo(x,y)}
           previous[i]=y
@@ -50,6 +67,7 @@ export function Terrain() {
       if(!visible || paused) return
       if(now-last>=40) {
         clock.current+=Math.min(now-last,70)/1400
+        touch.power+=(touch.target-touch.power)*.12
         render()
         last=now
       }
@@ -67,7 +85,15 @@ export function Terrain() {
       render()
     })
     observer.observe(surface); size.observe(surface)
-    return ()=>{observer.disconnect();size.disconnect();cancelAnimationFrame(frame)}
+    cover.addEventListener("pointermove",follow)
+    cover.addEventListener("pointerdown",follow)
+    for(const type of ["pointerleave","pointercancel"] as const) cover.addEventListener(type,release)
+    return ()=>{
+      cover.removeEventListener("pointermove",follow)
+      cover.removeEventListener("pointerdown",follow)
+      for(const type of ["pointerleave","pointercancel"] as const) cover.removeEventListener(type,release)
+      clearTimeout(fade);observer.disconnect();size.disconnect();cancelAnimationFrame(frame)
+    }
   },[paused])
   return <div className="terrain">
     <canvas ref={canvas} aria-hidden="true"/>
