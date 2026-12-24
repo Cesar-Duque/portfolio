@@ -1,18 +1,20 @@
 import { useState, useEffect, useRef } from "react"
-import { ArrowDown, ArrowUp, ArrowUpRight, CaretRight, FileText, GithubLogo, LinkedinLogo, List, TerminalWindow, X, Plus, Minus } from "@phosphor-icons/react"
+import { ArrowDown, ArrowUp, ArrowUpRight, FileText, GithubLogo, LinkedinLogo, List, TerminalWindow, X, Plus, Minus } from "@phosphor-icons/react"
 import { Terrain } from "./features/hero/Terrain"
+import { ProjectCard } from "./features/projects/ProjectCard"
+import { Timeline } from "./features/experience/Timeline"
+import { Portrait } from "./features/about/Portrait"
 import { TerminalModal } from "./features/terminal/TerminalModal"
 import { ResumePage } from "./features/resume/ResumePage"
 import { projects } from "./data/projects"
 import { profile } from "./data/profile"
-import { experience } from "./data/experience"
 import type { Project } from "./types"
 import "@fontsource-variable/space-grotesk/wght.css"
 import "@fontsource-variable/inter/wght.css"
 import "./portfolio.css"
 
 const sections = [["projects","Projetos"],["about","Sobre"],["experience","Experiência"]]
-const photo = (slug: string) => (window as Window & {portfolioShots?:Record<string,string>}).portfolioShots?.[slug] ?? "./"+slug+".png"
+const photo = (slug: string, type="png") => (window as Window & {portfolioShots?:Record<string,string>}).portfolioShots?.[slug] ?? "./"+slug+"."+type
 const shot = (p: Project) => photo(p.slug)
 function Socials(){
   return <div className="socials">{profile.socials.slice(0,2).map((s,i)=>
@@ -97,22 +99,16 @@ export default function App(){
       <section id="projects" className="block">
         <div className="wrap">
           <div className="heading"><h2>Projetos em destaque<em>.</em></h2><a href="https://github.com/Cesar-Duque?tab=repositories" target="_blank" rel="noreferrer">Repositórios no GitHub <ArrowUpRight/></a></div>
-          <div className="gallery">{projects.filter(p=>p.featured).map(p=><article key={p.id} className={p.id==="axiom"?"spotlight":undefined}>
-            <button className={"preview "+p.id} onClick={()=>setProject(p)} aria-label={"Detalhes de "+p.title}>
-              <img loading="lazy" src={shot(p)} alt={"Interface de "+p.title}/>
-            </button>
-            <h3><button onClick={()=>setProject(p)}>{p.title} <CaretRight/></button></h3>
-            <p>{p.summary}</p>
-            <small>{p.tags.join(" · ")}</small>
+          <div className="gallery">{projects.filter(p=>p.featured).map((p,i)=><ProjectCard key={p.id} item={p} order={i} image={shot(p)} open={()=>setProject(p)}>
             <Links item={p}/>
-          </article>)}</div>
+          </ProjectCard>)}</div>
           <button className="row" aria-expanded={more} onClick={()=>setMore(!more)}>Outros projetos e estudos {more?<Minus/>:<Plus/>}</button>
           {more && projects.filter(p=>!p.featured).map(p=><button className="row study" key={p.id} onClick={()=>setProject(p)}>{p.title}<ArrowUpRight/></button>)}
         </div>
       </section>
       <section className="block" id="about"><div className="wrap">
-        <div className="portrait-layout">
-          <img className="portrait" src={photo("cesar-duque")} alt="Cesar Duque em um banco de jardim à noite" loading="lazy" width="1086" height="1448"/>
+        <div className="portrait-track"><div className="portrait-layout">
+          <Portrait src={photo("cesar-duque","webp")} alt="Cesar Duque em um banco de jardim à noite"/>
           <div className="story">
             <h2>Sobre mim<em>.</em></h2>
             <p>Comecei na infraestrutura de TI da Universidade Vila Velha. Depois, passei a desenvolver sistemas web, de simulados com correção automática a painéis para acompanhar frotas de impressão.</p>
@@ -120,7 +116,7 @@ export default function App(){
             <p>Na minha fábrica de sites, uso agentes de IA para testar ideias com o conteúdo real de cada projeto. Gosto de colocar duas versões lado a lado e abrir as duas no celular antes de decidir o que fica.</p>
             <p>No <a href="https://axiom.lscs.com.br/" target="_blank" rel="noreferrer" style={{display:"inline",fontSize:"inherit",color:"var(--mint)"}}>AXIOM</a>, delego tarefas de código e reviso as mudanças antes de aprovar o commit. Já nos projetos com <strong>LLMs</strong> e <strong>RAG</strong>, ajusto a busca e confiro quais trechos dos documentos chegaram ao modelo.</p>
           </div>
-        </div>
+        </div></div>
         <div className="background-info">
           <div id="stack"><h3>Tecnologias</h3>
             <dl>{[["IA e dados","LLMs, RAG, Python e Looker Studio"],["Front-end","React, TypeScript e Angular"],["Back-end","PHP, Laravel, C# e ASP.NET Core"],["Bancos de dados","PostgreSQL e MySQL"]].map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
@@ -130,10 +126,7 @@ export default function App(){
       </div></section>
       <section className="block" id="experience"><div className="wrap">
         <div className="heading"><h2>Experiência<em>.</em></h2><a href="#curriculo"><FileText/> Ver currículo</a></div>
-        {experience.map(e=><details key={e.id}>
-          <summary><small>{e.period}</small><h3>{e.company}</h3><span>{e.role}</span><Plus/></summary>
-          <div className="job"><p>{e.description}</p><small>{e.stack.join(" · ")}</small></div>
-        </details>)}
+        <Timeline/>
       </div></section>
       <section id="contact" className="block"><div className="wrap">
         <h2>Vamos conversar<em>?</em></h2>
