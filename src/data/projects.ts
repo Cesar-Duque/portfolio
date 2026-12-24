@@ -16,8 +16,8 @@ const featured: Project[] = [
   {
     id:"estirao", slug:"estirao", title:"Estirão",
     summary:"Site conceito de uma transportadora. A rolagem dirige um caminhão de São Paulo a Florianópolis, da madrugada à noite.",
-    description:"O caminhão, a pista e as rodas são desenhados em Canvas e andam na mesma medida, para a frente e para trás. Mais abaixo, a lateral do baú some e a carga entra conforme o serviço. O pedido de cotação sai pronto em uma mensagem de WhatsApp. A página não usa framework, e as fotos foram geradas por IA.",
-    tags:["JavaScript","Canvas","Imagens com IA"], highlights:["Viagem guiada pela rolagem","Baú que enche na tela"],
+    description:"O caminhão, a pista e as rodas são desenhados em Canvas e andam na mesma medida, para a frente e para trás. Mais abaixo, a lateral do baú some e a carga entra conforme o serviço. O pedido de cotação sai pronto em uma mensagem de WhatsApp. A página não usa framework.",
+    tags:["JavaScript","Canvas","Animação com scroll"], highlights:["Viagem guiada pela rolagem","Baú que enche na tela"],
   },
   {
     id:"pulse", slug:"gitpulse", title:"GitPulse",
